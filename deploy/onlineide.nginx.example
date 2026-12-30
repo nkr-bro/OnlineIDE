@@ -1,0 +1,44 @@
+# Merge only into the HTTPS server for nkrbro.online after inspecting nginx -T.
+# Keep existing TLS, site security headers and ACME routes. Confirm gzip_static
+# support with nginx -V. Keep COOP/COEP on the document AND worker responses.
+# Do not duplicate existing headers or override inherited security headers.
+# add_header Cross-Origin-Opener-Policy same-origin always;
+# add_header Cross-Origin-Embedder-Policy require-corp always;
+# root /var/www/onlineide;
+
+location = /index.html {
+    expires -1;
+    try_files $uri =404;
+}
+
+# Only versioned or hashed build files belong here.
+location ~ ^/(assets/|(?:monaco|pyodide)/[0-9]+\.[0-9]+\.[0-9]+/) {
+    types {
+        application/javascript js mjs;
+        application/wasm wasm;
+        application/json json;
+        application/zip zip;
+        text/css css;
+        text/plain txt;
+        font/ttf ttf;
+        font/woff woff;
+        font/woff2 woff2;
+        image/svg+xml svg;
+    }
+    gzip_static on;
+    gzip_vary on;
+    expires 365d;
+    try_files $uri =404;
+}
+
+# Unversioned paths used by earlier workers must remain revalidatable.
+location ~ ^/pyodide/[^/]+$ {
+    types {
+        application/javascript js mjs;
+        application/wasm wasm;
+        application/json json;
+        application/zip zip;
+    }
+    expires -1;
+    try_files $uri =404;
+}
