@@ -1,75 +1,70 @@
-# React + TypeScript + Vite
+# OnlineIDE
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+OnlineIDE is a browser-based code editor for Python, HTML, CSS, and JavaScript.
 
-Currently, two official plugins are available:
+## Description
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+OnlineIDE allows users to write and run code directly in their browser. It has a user-friendly interface and customizable editor themes.
 
-## React Compiler
+I saw many online IDEs on the internet and wanted to understand how they work. That's why I decided to build my own online IDE.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Live Demo
 
-## Expanding the ESLint configuration
+https://nkrbro.online
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Screenshots
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+**Python execution**
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+<img width="1470" height="872" alt="Screenshot 2026-12-31 at 01 21 30" src="https://github.com/user-attachments/assets/8cae570c-e3cc-49a2-a1b4-4a1c7e19cb99" />
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 
+**HTML, CSS and JavaScript preview**
+
+<img width="1470" height="870" alt="Screenshot 2026-12-31 at 01 21 10" src="https://github.com/user-attachments/assets/3663be14-d4fd-4560-81c5-fbedfd5e5c90" />
+
+
+## Getting Started
+
+### Dependencies
+
+- Node.js and npm
+- Git
+- A modern web browser (Chrome, Safari, or Firefox)
+
+### Installing
+
+Clone the repository:
+
+```bash
+git clone https://github.com/nkr-bro/OnlineIDE.git
+cd OnlineIDE
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Install the required dependencies:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
 ```
+
+### Executing program
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open http://localhost:5173 in your browser.
+
+You can also use OnlineIDE without installation:
+
+https://nkrbro.online
+
+## Help
+
+Python may take around 30 seconds to load on the first run because the browser needs to load the Python runtime (Pyodide).
+
+Loading time depends on your internet connection and device. Subsequent runs are usually much faster.
+
+If Python is loading, please wait until initialization is complete.
